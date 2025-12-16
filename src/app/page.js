@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '../lib/supabase';
+import { ringImageUrls, ringReference, ringStoneDefaults } from './utils/ringData';
 
 const STAGES_ALL = [/*'➕', */'Ver Todo', 'Taller', 'Traslado', 'Embalaje', 'Envío'];
 
@@ -11,45 +12,6 @@ const STAGES_BY_ROLE = {
   Manager: ['Ver Todo', 'Taller', 'Traslado', 'Embalaje', 'Envío'],
   Jeweller: ['Taller', 'Traslado'],
 };
-
-const ringImageUrls = {
-  "Boreas": "https://yuxyqhdkerbpjrpbeynf.supabase.co/storage/v1/object/public/ring-images/Boreas.png",
-  "Galerno": "https://yuxyqhdkerbpjrpbeynf.supabase.co/storage/v1/object/public/ring-images/Galerno.png",
-  "Plasma": "https://yuxyqhdkerbpjrpbeynf.supabase.co/storage/v1/object/public/ring-images/Plasma.png",
-  "Ecos": "https://yuxyqhdkerbpjrpbeynf.supabase.co/storage/v1/object/public/ring-images/Ecos.png",
-  "Aquilo": "https://yuxyqhdkerbpjrpbeynf.supabase.co/storage/v1/object/public/ring-images/Aquilo.png",
-  "Coriolis": "https://yuxyqhdkerbpjrpbeynf.supabase.co/storage/v1/object/public/ring-images/Coriolis.png",
-  "Eterno": "https://yuxyqhdkerbpjrpbeynf.supabase.co/storage/v1/object/public/ring-images/Eterno.png",
-  "Poniente": "https://yuxyqhdkerbpjrpbeynf.supabase.co/storage/v1/object/public/ring-images/Poniente.png",
-  "Soplo": "https://yuxyqhdkerbpjrpbeynf.supabase.co/storage/v1/object/public/ring-images/Soplo.png",
-  "Susurro": "https://yuxyqhdkerbpjrpbeynf.supabase.co/storage/v1/object/public/ring-images/Susurro.png"
-};
-
-const ringStoneDefaults = {
-  "Galerno": { count: 1, oro: ["Prehennite"], plata: ["Prehennite"] },
-  "Boreas": { count: 2, oro: ["Zafiro", "Aguamarina"], plata: ["Zafiro", "Aguamarina"] },
-  "Plasma": { count: 1, oro: ["Peridoto"], plata: ["Zafiro"] },
-  "Ecos": { count: 0 }, // no stones
-  "Aquilo": { count: 2, oro: ["Peridoto", "Amatista"], plata: ["Peridoto", "Amatista"] },
-  "Coriolis": { count: 1, oro: ["Granate"], plata: ["Granate"] },
-  "Eterno": { count: 1, oro: ["Blanco"], plata: ["Blanco"] },
-  "Poniente": { count: 1, oro: ["Naranja"], plata: ["Naranja"] },
-  "Soplo": { count: 1, oro: ["Amatista"], plata: ["Zafiro"] },
-  "Susurro": { count: 1, oro: ["Aguamarina"], plata: ["Zafiro"] }
-};
-
-const ringReference = {
-  "Galerno": "001",
-  "Boreas": "005",
-  "Plasma": "006",
-  "Ecos": "003", // no stones
-  "Aquilo": "005",
-  "Coriolis": "007",
-  "Eterno": "009",
-  "Poniente": "002",
-  "Soplo": "008",
-  "Susurro": "004"
-}
 
 export default function OrderList() {
   const [orders, setOrders] = useState([]);
