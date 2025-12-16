@@ -1,28 +1,6 @@
-export const ringStoneDefaults = {
-  "Galerno": { count: 1, oro: ["Prehennite"], plata: ["Prehennite"] },
-  "Boreas": { count: 2, oro: ["Zafiro", "Aguamarina"], plata: ["Zafiro", "Aguamarina"] },
-  "Plasma": { count: 1, oro: ["Peridoto"], plata: ["Zafiro"] },
-  "Ecos": { count: 0 }, // no stones
-  "Aquilo": { count: 2, oro: ["Peridoto", "Amatista"], plata: ["Peridoto", "Amatista"] },
-  "Coriolis": { count: 1, oro: ["Granate"], plata: ["Granate"] },
-  "Eterno": { count: 1, oro: ["Blanco"], plata: ["Blanco"] },
-  "Poniente": { count: 1, oro: ["Naranja"], plata: ["Naranja"] },
-  "Soplo": { count: 1, oro: ["Amatista"], plata: ["Zafiro"] },
-  "Susurro": { count: 1, oro: ["Aguamarina"], plata: ["Zafiro"] }
-};
+import { ringImageUrls, ringReference, ringStoneDefaults } from './ringData';
 
-export const ringReference = {
-  "Galerno": "001",
-  "Boreas": "005",
-  "Plasma": "006",
-  "Ecos": "003", // no stones
-  "Aquilo": "005",
-  "Coriolis": "007",
-  "Eterno": "009",
-  "Poniente": "002",
-  "Soplo": "008",
-  "Susurro": "004"
-}
+export { ringImageUrls, ringReference, ringStoneDefaults };
 
 export function generateRingRef(ringModel, orderDate, dailyCount) {
   const date = new Date(orderDate);
@@ -31,7 +9,7 @@ export function generateRingRef(ringModel, orderDate, dailyCount) {
 }
 
 export function getImageUrl(ringModel) {
-  return `https://yuxyqhdkerbpjrpbeynf.supabase.co/storage/v1/object/public/ring-images/${ringModel}.png`;
+  return ringImageUrls[ringModel];
 }
 
 // Remove accents and normalize
@@ -58,10 +36,3 @@ export function extractSizeAndStone(variantTitle, ring_model, coating) {
 
   return { ring_size, ring_stone };
 }
-
-
-
-
-
-
-
